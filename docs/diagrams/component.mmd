@@ -1,0 +1,20 @@
+flowchart TB
+    subgraph Client["Browser Client (Desktop & Mobile)"]
+        HTML["index.html<br/>Semantic HTML5 Structure"]
+        CSS["styles.css<br/>Responsive Layout & WCAG Theme"]
+        I18N["i18n.js<br/>Separated KZ / RU / EN Content Store"]
+        APP["app.js<br/>i18n Controller, Mobile Nav, Form Validator"]
+        LS[("Browser localStorage<br/>Selected Language Only")]
+    end
+
+    subgraph Hosting["InfinityFree Static Hosting (HTTPS)"]
+        HT[".htaccess<br/>Force HTTPS & 404 Routing"]
+        ERR["404.html<br/>Graceful Error Page"]
+    end
+
+    HTML --> CSS
+    HTML --> I18N
+    HTML --> APP
+    APP --> I18N
+    APP <--> LS
+    Hosting --> Client

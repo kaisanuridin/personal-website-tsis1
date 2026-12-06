@@ -1,0 +1,25 @@
+flowchart LR
+    Visitor((Website Visitor))
+    Reviewer((Teacher / Recruiter))
+
+    subgraph PersonalWebsite["Kaisa Nuridin Personal Portfolio (HTTPS)"]
+        UC1["Switch Language (KZ / RU / EN)"]
+        UC2["Read Education & Completed Subjects"]
+        UC3["Explore Olympiads & Projects"]
+        UC4["View Hobbies & Future Plans"]
+        UC5["Validate & Prepare Contact Message"]
+        UC6["Open External Profile Links"]
+        UC7["Inspect Privacy Statement"]
+    end
+
+    Visitor --> UC1
+    Visitor --> UC2
+    Visitor --> UC3
+    Visitor --> UC4
+    Visitor --> UC5
+    Visitor --> UC6
+    Visitor --> UC7
+    Reviewer --> UC1
+    Reviewer --> UC2
+    Reviewer --> UC3
+    Reviewer --> UC7
